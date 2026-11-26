@@ -23,4 +23,4 @@ python kinematics.py
 ```
 
 ## Results
-(Plots, GIF and RMS error table go here.)
+![UR5-style arm in three poses](arm_poses.png)
