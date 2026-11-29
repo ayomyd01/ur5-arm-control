@@ -114,11 +114,13 @@ def error_twist (M, Slist, thetalist,Tsd):
     Vb = matrix_log6(Tbd)
     return adjoint(Tsb)@Vb
 
-def ik_space (M, Slist, Tsd, theta0, eomg = 1e-3, ev = 1e-4, max_iter = 50):
+def ik_space (M, Slist, Tsd, theta0, eomg = 1e-3, ev = 1e-4, max_iter = 50, history = None):
     """Newton-Raphson IK. Returns (thetalist, success), where success is True if the rotation error is below eomg and the position error is below ev."""
     thetalist = np.array(theta0, dtype = float)
     for k in range(max_iter):
         Vs = error_twist(M, Slist, thetalist, Tsd)
+        if history is not None:
+            history.append(np.linalg.norm(Vs))
         if np.linalg.norm(Vs[:3]) < eomg and np.linalg.norm(Vs[3:]) < ev:
             return thetalist, True
         J = jacobian_space(Slist, thetalist)
